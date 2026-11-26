@@ -1,0 +1,47 @@
+{"id":"demo-01","inputs":{"authority":"warehouse-analytics","borrower":"ariel","contract":"reporting","profile":"affinity","scope":"reporting"},"op":"grant-borrower"}
+{"id":"demo-02","inputs":{"authority":"warehouse-shipping","borrower":"sutton","contract":"loading","profile":"clean","scope":"loading"},"op":"grant-borrower"}
+{"id":"demo-03","inputs":{"physical":"link-17","reset_agent":"driver-admin"},"op":"register"}
+{"id":"demo-04","inputs":{"authority":"warehouse-analytics","borrower":"ariel","contract":"reporting","generation":1,"lease":"link-17-lease","physical":"link-17"},"op":"checkout"}
+{"id":"demo-05","inputs":{"action":"begin","authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"link-17-lease","name":"transaction","operation":"link-17-begin","reply":"observed","value":"warehouse"},"op":"operate"}
+{"id":"demo-06","inputs":{"action":"set-context","authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"link-17-lease","name":"zone","operation":"link-17-set-context","reply":"observed","value":"east"},"op":"operate"}
+{"id":"demo-07","inputs":{"action":"prepare","authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"link-17-lease","name":"manifest-query","operation":"link-17-prepare","reply":"lost-after-apply","value":"scoped report"},"op":"operate"}
+{"id":"demo-08","inputs":{"physical":"link-17"},"op":"taint-ledger"}
+{"id":"demo-09","inputs":{"authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"link-17-lease"},"op":"release"}
+{"id":"demo-10","inputs":{"authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"link-17-lease"},"op":"approve-affinity"}
+{"id":"demo-11","inputs":{"agent":"driver-admin","epoch":1,"job":"link-17-affinity","physical":"link-17","profile":"affinity"},"op":"plan-reset"}
+{"id":"demo-12","inputs":{"agent":"driver-admin","epoch":1,"job":"link-17-clean","physical":"link-17","profile":"clean"},"op":"plan-reset"}
+{"id":"demo-13","inputs":{"agent":"driver-admin","job":"link-17-clean","seal":"d66f1bd8be0c15fb8e33cf9233e7f780383dd6648b085dcba3b2f43a8e6ffad6","step":"rollback"},"op":"reset-step"}
+{"id":"demo-14","inputs":{"agent":"driver-admin","job":"link-17-clean","receipt":"68eb3adef545db33392c12c87a9cb49db57ec2705bb28bd2f65220133d9aa219","seal":"d66f1bd8be0c15fb8e33cf9233e7f780383dd6648b085dcba3b2f43a8e6ffad6"},"op":"admit"}
+{"id":"demo-15","inputs":{"agent":"driver-admin","job":"link-17-clean","seal":"d66f1bd8be0c15fb8e33cf9233e7f780383dd6648b085dcba3b2f43a8e6ffad6"},"op":"reset-progress"}
+{"id":"demo-16","inputs":{"agent":"driver-admin","job":"link-17-clean","seal":"d66f1bd8be0c15fb8e33cf9233e7f780383dd6648b085dcba3b2f43a8e6ffad6","step":"rollback"},"op":"reset-step"}
+{"id":"demo-17","inputs":{"agent":"driver-admin","job":"link-17-clean","seal":"d66f1bd8be0c15fb8e33cf9233e7f780383dd6648b085dcba3b2f43a8e6ffad6","step":"clear-context"},"op":"reset-step"}
+{"id":"demo-18","inputs":{"agent":"driver-admin","job":"link-17-clean","seal":"d66f1bd8be0c15fb8e33cf9233e7f780383dd6648b085dcba3b2f43a8e6ffad6","step":"deallocate"},"op":"reset-step"}
+{"id":"demo-19","inputs":{"agent":"driver-admin","job":"link-17-clean","seal":"d66f1bd8be0c15fb8e33cf9233e7f780383dd6648b085dcba3b2f43a8e6ffad6","step":"probe"},"op":"reset-step"}
+{"id":"demo-20","inputs":{"agent":"driver-admin","job":"link-17-clean","receipt":"0fb2c13d78e9989e522c560ed5d92e4ba785b8b96d334803e8bdbf3b2131a341","seal":"d66f1bd8be0c15fb8e33cf9233e7f780383dd6648b085dcba3b2f43a8e6ffad6"},"op":"admit"}
+{"id":"demo-21","inputs":{"authority":"warehouse-shipping","borrower":"sutton","contract":"loading","generation":1,"lease":"general-loan","physical":"link-17"},"op":"checkout"}
+{"id":"demo-22","inputs":{"physical":"link-18","reset_agent":"driver-admin"},"op":"register"}
+{"id":"demo-23","inputs":{"authority":"warehouse-analytics","borrower":"ariel","contract":"reporting","generation":1,"lease":"link-18-lease","physical":"link-18"},"op":"checkout"}
+{"id":"demo-24","inputs":{"action":"begin","authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"link-18-lease","name":"transaction","operation":"link-18-begin","reply":"observed","value":"warehouse"},"op":"operate"}
+{"id":"demo-25","inputs":{"action":"set-context","authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"link-18-lease","name":"zone","operation":"link-18-set-context","reply":"observed","value":"east"},"op":"operate"}
+{"id":"demo-26","inputs":{"action":"prepare","authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"link-18-lease","name":"manifest-query","operation":"link-18-prepare","reply":"observed","value":"scoped report"},"op":"operate"}
+{"id":"demo-27","inputs":{"authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"link-18-lease"},"op":"release"}
+{"id":"demo-28","inputs":{"agent":"driver-admin","epoch":1,"job":"link-18-affinity","physical":"link-18","profile":"affinity"},"op":"plan-reset"}
+{"id":"demo-29","inputs":{"authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"link-18-lease"},"op":"approve-affinity"}
+{"id":"demo-30","inputs":{"agent":"driver-admin","epoch":1,"job":"link-18-affinity","physical":"link-18","profile":"affinity"},"op":"plan-reset"}
+{"id":"demo-31","inputs":{"agent":"driver-admin","job":"link-18-affinity","seal":"7f6bc58c6ffc9ac24fd885cc3fa7f880505a7f3dda9f3411f22129fc0355136d","step":"rollback"},"op":"reset-step"}
+{"id":"demo-32","inputs":{"agent":"driver-admin","job":"link-18-affinity","seal":"7f6bc58c6ffc9ac24fd885cc3fa7f880505a7f3dda9f3411f22129fc0355136d","step":"clear-context"},"op":"reset-step"}
+{"id":"demo-33","inputs":{"agent":"driver-admin","job":"link-18-affinity","seal":"7f6bc58c6ffc9ac24fd885cc3fa7f880505a7f3dda9f3411f22129fc0355136d","step":"verify-affinity"},"op":"reset-step"}
+{"id":"demo-34","inputs":{"agent":"driver-admin","job":"link-18-affinity","seal":"7f6bc58c6ffc9ac24fd885cc3fa7f880505a7f3dda9f3411f22129fc0355136d","step":"probe"},"op":"reset-step"}
+{"id":"demo-35","inputs":{"agent":"driver-admin","job":"link-18-affinity","receipt":"9fa6fbf6dd3c990cb4ee4f22834044b505119d0966e77c15cf153318c13b1332","seal":"7f6bc58c6ffc9ac24fd885cc3fa7f880505a7f3dda9f3411f22129fc0355136d"},"op":"admit"}
+{"id":"demo-36","inputs":{"authority":"warehouse-shipping","borrower":"sutton","contract":"loading","generation":1,"lease":"outsider","physical":"link-18"},"op":"checkout"}
+{"id":"demo-37","inputs":{"authority":"warehouse-analytics","borrower":"ariel","contract":"reporting","generation":1,"lease":"reporting-repeat","physical":"link-18"},"op":"checkout"}
+{"id":"demo-38","inputs":{"authority":"warehouse-analytics","borrower":"ariel","epoch":2,"kind":"prepared","lease":"reporting-repeat","name":"manifest-query"},"op":"session-lookup"}
+{"id":"demo-39","inputs":{"physical":"link-19","reset_agent":"driver-admin"},"op":"register"}
+{"id":"demo-40","inputs":{"authority":"warehouse-shipping","borrower":"sutton","contract":"loading","generation":1,"lease":"link-19-lease","physical":"link-19"},"op":"checkout"}
+{"id":"demo-41","inputs":{"action":"begin","authority":"warehouse-shipping","borrower":"sutton","epoch":1,"lease":"link-19-lease","name":"transaction","operation":"link-19-begin","reply":"observed","value":"warehouse"},"op":"operate"}
+{"id":"demo-42","inputs":{"action":"set-context","authority":"warehouse-shipping","borrower":"sutton","epoch":1,"lease":"link-19-lease","name":"zone","operation":"link-19-set-context","reply":"observed","value":"east"},"op":"operate"}
+{"id":"demo-43","inputs":{"action":"prepare","authority":"warehouse-shipping","borrower":"sutton","epoch":1,"lease":"link-19-lease","name":"manifest-query","operation":"link-19-prepare","reply":"lost-after-apply","value":"scoped report"},"op":"operate"}
+{"id":"demo-44","inputs":{"agent":"driver-admin","epoch":1,"lease":"link-19-lease","physical":"link-19","reason":"worker unreachable"},"op":"contain-orphan"}
+{"id":"demo-45","inputs":{"agent":"driver-admin","physical":"link-19","replacement":"link-20"},"op":"replace"}
+{"id":"demo-46","inputs":{"agent":"driver-admin","physical":"link-19","replacement":"link-20"},"op":"replace"}
+{"id":"demo-47","inputs":{"authority":"warehouse-shipping","borrower":"sutton","contract":"loading","generation":1,"lease":"replacement-loan","physical":"link-20"},"op":"checkout"}

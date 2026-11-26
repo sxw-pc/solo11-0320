@@ -1,0 +1,14 @@
+{"id":"partial-proof-quarantine-01","inputs":{"authority":"warehouse-analytics","borrower":"ariel","contract":"reporting","profile":"affinity","scope":"reporting"},"op":"grant-borrower"}
+{"id":"partial-proof-quarantine-02","inputs":{"authority":"warehouse-shipping","borrower":"sutton","contract":"loading","profile":"clean","scope":"loading"},"op":"grant-borrower"}
+{"id":"partial-proof-quarantine-03","inputs":{"physical":"connection-B","reset_agent":"driver-admin"},"op":"register"}
+{"id":"partial-proof-quarantine-04","inputs":{"authority":"warehouse-analytics","borrower":"ariel","contract":"reporting","generation":1,"lease":"connection-B-lease","physical":"connection-B"},"op":"checkout"}
+{"id":"partial-proof-quarantine-05","inputs":{"action":"begin","authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"connection-B-lease","name":"transaction","operation":"connection-B-begin","reply":"observed","value":"warehouse"},"op":"operate"}
+{"id":"partial-proof-quarantine-06","inputs":{"action":"set-context","authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"connection-B-lease","name":"zone","operation":"connection-B-set-context","reply":"observed","value":"east"},"op":"operate"}
+{"id":"partial-proof-quarantine-07","inputs":{"action":"prepare","authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"connection-B-lease","name":"manifest-query","operation":"connection-B-prepare","reply":"observed","value":"scoped report"},"op":"operate"}
+{"id":"partial-proof-quarantine-08","inputs":{"authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"connection-B-lease"},"op":"release"}
+{"id":"partial-proof-quarantine-09","inputs":{"agent":"driver-admin","epoch":1,"job":"connection-B-clean","physical":"connection-B","profile":"clean"},"op":"plan-reset"}
+{"id":"partial-proof-quarantine-10","inputs":{"agent":"driver-admin","job":"connection-B-clean","seal":"f34bbe078ce4f3bcb491abf6af5be0f88921a83168441ec9f90d70270f338daa","step":"probe"},"op":"reset-step"}
+{"id":"partial-proof-quarantine-11","inputs":{"agent":"driver-admin","job":"connection-B-clean","seal":"f34bbe078ce4f3bcb491abf6af5be0f88921a83168441ec9f90d70270f338daa","step":"rollback"},"op":"reset-step"}
+{"id":"partial-proof-quarantine-12","inputs":{"agent":"driver-admin","epoch":1,"physical":"connection-B","reason":"lost driver reset authority"},"op":"quarantine"}
+{"id":"partial-proof-quarantine-13","inputs":{"agent":"driver-admin","job":"connection-B-clean","seal":"f34bbe078ce4f3bcb491abf6af5be0f88921a83168441ec9f90d70270f338daa","step":"clear-context"},"op":"reset-step"}
+{"id":"partial-proof-quarantine-14","inputs":{"authority":"warehouse-shipping","borrower":"sutton","contract":"loading","generation":1,"lease":"blocked-loan","physical":"connection-B"},"op":"checkout"}

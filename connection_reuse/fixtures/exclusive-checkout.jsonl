@@ -1,0 +1,7 @@
+{"id":"exclusive-checkout-01","inputs":{"authority":"warehouse-analytics","borrower":"ariel","contract":"reporting","profile":"affinity","scope":"reporting"},"op":"grant-borrower"}
+{"id":"exclusive-checkout-02","inputs":{"authority":"warehouse-shipping","borrower":"sutton","contract":"loading","profile":"clean","scope":"loading"},"op":"grant-borrower"}
+{"id":"exclusive-checkout-03","inputs":{"physical":"connection-A","reset_agent":"driver-admin"},"op":"register"}
+{"id":"exclusive-checkout-04","inputs":{"authority":"warehouse-analytics","borrower":"ariel","contract":"reporting","generation":1,"lease":"connection-A-lease","physical":"connection-A"},"op":"checkout"}
+{"id":"exclusive-checkout-05","inputs":{"authority":"warehouse-analytics","borrower":"ariel","contract":"reporting","generation":1,"lease":"connection-A-lease","physical":"connection-A"},"op":"checkout"}
+{"id":"exclusive-checkout-06","inputs":{"authority":"warehouse-shipping","borrower":"sutton","contract":"loading","generation":1,"lease":"second","physical":"connection-A"},"op":"checkout"}
+{"id":"exclusive-checkout-07","inputs":{"action":"begin","authority":"warehouse-analytics","borrower":"ariel","epoch":1,"lease":"connection-A-lease","name":"transaction","operation":"start-A"},"op":"operate"}
