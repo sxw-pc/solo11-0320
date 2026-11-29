@@ -114,6 +114,30 @@ def compare_state(current, rebuilt):
     return differences
 
 
+def reconcile(logical, physical):
+    """Cross-check task receipts between two independently committed management stores.
+
+    The logical book and the physical attempts book never share a transaction, so a
+    completion and its confirmation can diverge after an interruption; this reports it.
+    """
+    completed = {row["task"]: row for row in rows(logical, "SELECT * FROM task_receipts")}
+    confirmed = {row["task"]: row for row in rows(physical, "SELECT * FROM preparation_confirmations")}
+    differences = []
+    for task in sorted(completed.keys() | confirmed.keys()):
+        left = completed.get(task)
+        right = confirmed.get(task)
+        if left is None:
+            differences.append({"kind": "confirmation_without_completion", "task": task})
+            continue
+        if right is None:
+            differences.append({"kind": "completion_without_confirmation", "task": task})
+            continue
+        for field in ("ticket", "physical", "serial", "value_digest", "receipt"):
+            if left[field] != right[field]:
+                differences.append({"kind": "receipt_mismatch", "task": task, "field": field})
+    return {"consistent": not differences, "differences": differences}
+
+
 def audit(source):
     """Compare both decisions and the complete business state under one read view."""
     differences = []

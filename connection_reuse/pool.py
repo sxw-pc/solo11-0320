@@ -32,7 +32,29 @@ CREATE TABLE IF NOT EXISTS admissions (
     physical TEXT REFERENCES physical_connections, epoch INTEGER, disposition TEXT NOT NULL,
     evidence TEXT NOT NULL, PRIMARY KEY(physical, epoch, disposition)
 );
+CREATE TABLE IF NOT EXISTS preparation_tickets (
+    ticket TEXT PRIMARY KEY, task TEXT NOT NULL,
+    lease TEXT NOT NULL REFERENCES borrower_leases, epoch INTEGER NOT NULL,
+    borrower TEXT NOT NULL, authority TEXT NOT NULL,
+    physical TEXT NOT NULL REFERENCES physical_connections,
+    name TEXT NOT NULL, value TEXT NOT NULL, sequence INTEGER NOT NULL, phase TEXT NOT NULL
+);
 """
+
+
+def preparation_ticket(task, lease, epoch, physical, name, value, sequence):
+    """Derive the one-time preparation ticket for one dispatch of a logical task."""
+    return digest(["preparation", task, lease, epoch, physical, name, value, sequence])
+
+
+def store_ticket(db, ticket, task, lease, epoch, borrower, authority, physical, name, value, sequence):
+    """Persist a freshly issued outstanding preparation ticket."""
+    db.execute("INSERT INTO preparation_tickets VALUES (?,?,?,?,?,?,?,?,?,?,'outstanding')",
+               (ticket, task, lease, epoch, borrower, authority, physical, name, value, sequence))
+
+
+def ticket_state(db, ticket):
+    return one(db, "SELECT * FROM preparation_tickets WHERE ticket=?", (text(ticket),))
 
 
 def physical_state(db, physical):
